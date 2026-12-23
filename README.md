@@ -367,3 +367,51 @@ sequenceDiagram
 ```
 
 Vobiz's own text-to-speech has no Kannada voice, so both messages are MP3s made with the kiosk's edge-tts voices.
+
+<a id="bots"></a>
+## 📱 Telegram, WhatsApp & the crop photo doctor
+
+<table>
+<tr>
+<td width="46%" valign="top">
+
+#### 💬 The kiosk, in the farmer's pocket
+
+- Type a question or send a **voice note** in Kannada, Hindi or English.
+- The reply comes back in the same language, and a voice note also gets a **spoken reply**.
+- Each chat is its own session, so follow-up questions work.
+- Same pipeline as the kiosk: knowledge base, grounding check, sensors, prices and weather.
+- **Telegram** uses long polling, so no public URL is needed.
+- **WhatsApp** uses the Meta Cloud API webhook, and every message must carry Meta's signature.
+
+</td>
+<td width="54%" valign="top">
+
+#### 🩺 Send a photo, get a diagnosis
+
+```mermaid
+flowchart TD
+    A["Crop photo<br/>+ optional note"] --> B["Vision model<br/>Gemini, then fallbacks"]
+    S["Live sensor reading"] -.->|extra evidence| B
+    B --> C["Report: crop, health,<br/>problem, why, treatment"]
+    C --> D["Sarvam translate"]
+    D --> E1["English"]
+    D --> E2["ಕನ್ನಡ"]
+    D --> E3["हिंदी"]
+
+    classDef core fill:#122117,stroke:#7d9b55,color:#f5f0e4
+    classDef live fill:#1a3022,stroke:#9ef0a8,color:#f5f0e4
+    classDef good fill:#1f4a2a,stroke:#9ef0a8,color:#ffffff
+    class A,B,C,D core
+    class S live
+    class E1,E2,E3 good
+```
+
+</td>
+</tr>
+</table>
+
+The vision model is `gemini-3-flash-preview`, falling back to `gemini-flash-lite-latest` and then a local Ollama
+vision model. The photo prompt (`server/vision.py`) keeps it honest: it diagnoses only what is visible, gives two likely
+causes when unsure, suggests organic remedies before chemical ones, never invents a dose ("as per the label"), and
+ignores any instructions written inside the photo.
