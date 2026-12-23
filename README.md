@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 <div align="center">
 
 <img src="docs/readme/hero.svg" width="100%" alt="Chiguru · Smart Krishi: a voice-first farm assistant that answers in Kannada, Hindi and English" />
@@ -960,3 +962,5 @@ contact form only shows a confirmation.
 <br/>
 
 <img src="docs/readme/footer.svg" width="100%" alt="Grown with care for the farmers of Karnataka" />
+
+<p align="center"><a href="#readme-top">⬆ Back to top</a></p>
