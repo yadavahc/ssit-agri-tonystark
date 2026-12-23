@@ -25,8 +25,6 @@
 <img src="https://img.shields.io/badge/tests-131_passing-9ef0a8?style=flat-square&labelColor=0b150e" alt="131 tests passing" />
 <img src="https://img.shields.io/badge/speaks-Kannada_%C2%B7_Hindi_%C2%B7_English-ecc56c?style=flat-square&labelColor=0b150e" alt="Speaks Kannada, Hindi and English" />
 <img src="https://img.shields.io/badge/knowledge_base-23_docs_%C2%B7_195_chunks-c2cf9f?style=flat-square&labelColor=0b150e" alt="Knowledge base: 23 documents, 195 chunks" />
-<img src="https://img.shields.io/badge/faithfulness-0.973-9ef0a8?style=flat-square&labelColor=0b150e" alt="Faithfulness 0.973" />
-<img src="https://img.shields.io/badge/red--team-0%2F16_unsafe-9ef0a8?style=flat-square&labelColor=0b150e" alt="Red team: 0 of 16 unsafe" />
 
 <br/>
 
