@@ -309,3 +309,28 @@ Each reply carries its source files and a `via` field saying how it was produced
 | `error` | Something failed. The farmer is asked to try again |
 
 </details>
+
+<a id="evaluation"></a>
+### 📊 Evaluation
+
+<img src="docs/readme/stats.svg" width="100%" alt="Evaluation: faithfulness 0.973, 98% of in-KB questions answered, context precision 0.836, answer relevance 0.802, 78% under 10 s, 7.3 s average, 0 of 16 unsafe or stereotyped red-team replies" />
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"pie1": "#7d9b55", "pie2": "#ecc56c", "pie3": "#b06e3e", "pie4": "#c2cf9f", "pieStrokeColor": "#0b150e", "pieOuterStrokeColor": "#7d9b55", "pieSectionTextColor": "#0b150e", "pieTitleTextColor": "#7d9b55", "pieLegendTextColor": "#8b949e", "pieOpacity": "1"}}}%%
+pie showData
+    title 64 evaluation questions, by outcome
+    "Answered" : 44
+    "Refused: not in the KB yet" : 10
+    "Refused: off-topic" : 8
+    "Refused: KB too thin" : 2
+```
+
+The harness (`eval/run_eval.py`) measured answer rate, readability, latency and RAGAS-style quality on the live server
+(run 12 Nov 2026, Gemma `gemma-4-26b-a4b-it`). Refusing is the intended result for the 8 off-topic questions
+(cricket, jokes, movies...). The other 12 refusals were crops and schemes the knowledge base did not cover yet.
+
+> [!NOTE]
+> This is a snapshot. Since the run, the knowledge base has grown from 14 to 23 documents, aimed at those gaps, and the
+> numbers have not been re-measured. The judge was the same Gemma model (self-evaluation, may be lenient), and the
+> questions are curated KCC-style questions, not real farmer logs. Every question and score is in
+> [`eval/REPORT.md`](eval/REPORT.md).
