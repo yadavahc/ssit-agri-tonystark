@@ -813,3 +813,57 @@ cd server; ..\.venv\Scripts\python -m unittest discover -s tests
 | Full pipeline without the board | `python krishi_client.py --ask "..." --esp32 none` |
 | Live sensor stream | `python scripts\soil_monitor.py` |
 | Poor recognition | Listen to `server/debug/last_kiosk_mic.wav` |
+
+<a id="layout"></a>
+## 🗂️ Repository layout
+
+<details>
+<summary><b>Show the tree</b></summary>
+<br/>
+
+```text
+.
+├── src/                    Chiguru landing page (React + React Three Fiber)
+│   ├── config/world.ts     farm layout and the camera shot for every section
+│   ├── lib/                noise, terrain height, quality tiers, shared store
+│   ├── three/              canvas, camera rig, sun, post-processing, shaders
+│   │   └── world/          one file per scene element (grass, cows, tractor...)
+│   └── ui/                 navigation, page sections, scroll + GSAP animations
+├── public/                 optimised GLB models (meshopt + WebP) and ground textures
+├── firmware/               ESP32 kiosk firmware (PlatformIO)
+│   ├── include/config.h    pins, sample rates, timeouts, volume
+│   └── src/main.cpp        push-to-talk, I2S mic + amp, TFT screens, USB protocol
+├── server/                 FastAPI server
+│   ├── app.py              /api/krishi/* endpoints and the answer pipeline
+│   ├── rag.py              hybrid embeddings + TF-IDF retrieval
+│   ├── llm.py              Gemma via Google AI Studio or Ollama
+│   ├── prompts.py          farming rules (no invented doses, explain the reason)
+│   ├── grounding.py        every sentence and number must be in the sources
+│   ├── speech.py           Sarvam / Whisper STT, edge-tts, PCM conversion
+│   ├── language.py         Kannada / Hindi <-> English via Sarvam
+│   ├── sensors.py          sensor-reading store (online / stale / offline, faults)
+│   ├── agro.py             what the readings mean for each crop
+│   ├── fertilizer.py       crop doses, district soil ratings, screen pages
+│   ├── weather.py          OpenWeatherMap forecast and rain alert
+│   ├── prices.py           AGMARKNET mandi prices (data.gov.in)
+│   ├── bots.py             Telegram and WhatsApp bots
+│   ├── vision.py           crop photo diagnosis in three languages
+│   ├── alerts.py           flood alert phone calls through Vobiz
+│   ├── ui_i18n.py          screen text in Kannada / Hindi
+│   └── tests/              131 unit tests
+├── kb/                     agricultural knowledge base (23 Markdown files)
+├── unoq/                   Arduino UNO Q sensor app (sketch + Python)
+├── eval/                   evaluation harness, queries and report
+├── krishi_client.py        PC <-> ESP32 bridge over USB serial
+├── kiosk_text.py           Kannada / Hindi text to TFT bitmaps
+├── scripts/                ESP32 self-test, soil monitor, language header, list Gemini models
+├── docs/
+│   ├── SMART_KRISHI_GUIDE.md   kiosk, sensor, fertilizer, bots and settings guide
+│   ├── HARDWARE.md             full pin map, protocol and troubleshooting
+│   ├── images/                 architecture, screenshots and hardware photos
+│   └── readme/                 the animated graphics in this README
+├── start.ps1               one-command launcher (server + kiosk link)
+└── .env.example            every setting, documented
+```
+
+</details>
