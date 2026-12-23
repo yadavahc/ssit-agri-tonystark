@@ -621,3 +621,34 @@ Every setting is documented in [`.env.example`](.env.example) and in
 | `WHATSAPP_TOKEN` + 3 more | empty | Turns the WhatsApp bot on (all four must be set) |
 | `ALERT_CALL_ENABLED` / `ALERT_WATER_PERCENT` | `0` / `70` | Flood alert phone call and its threshold |
 | `PORT` | `8001` | Server port (Campus Mithra keeps 8000) |
+
+<a id="api"></a>
+## 📖 API reference
+
+All endpoints live under `/api/krishi` on port 8001.
+
+| Method | Path | Purpose |
+|:--:|---|---|
+| `GET` | `/health` | Status, chunk count, model, languages, sensor and bot status |
+| `POST` | `/chat` | `{"question", "session", "language": "en"/"kn"/"hi", "style"}` → `answer`, `sources`, `via`, `sensor`, `audio_id` |
+| `POST` | `/voice` | Multipart `file` (WAV) → transcript and answer in one call |
+| `POST` | `/transcribe` | Multipart `file` → text and language (used to show the question early) |
+| `POST` | `/understand` | Typed Kannada / Hindi / English → English + display text |
+| `GET` | `/audio/{id}.s16` | Spoken answer as 16-bit 16 kHz PCM for the MAX98357A. Also `.mp3` and `.u8` |
+| `POST` | `/sensors` | A reading from the sensor node (device token required) |
+| `GET` | `/sensors/latest` | Newest reading with `status` (`online` / `stale` / `offline`) and age |
+| `GET` | `/fertilizer/crops` | Crops, districts and areas for the fertilizer screen |
+| `POST` | `/fertilizer` | `{"crop", "area_acres", "n", "p", "k", "region"}` → doses per stage, reasons, screen pages |
+| `GET` | `/weather` | Forecast and rain alert for the farm's district |
+| `POST` | `/feedback` | Star rating after a fertilizer recommendation |
+| `GET` | `/feedback/summary` | Count and average stars, per crop |
+| `POST` | `/translate` | Screen text into Kannada / Hindi |
+| `GET` · `POST` | `/whatsapp/webhook` | Meta webhook verification and incoming WhatsApp messages (signed) |
+| `GET` · `POST` | `/alert/answer` | Call script Vobiz fetches when the flood call is answered |
+| `GET` | `/alert/audio/{lang}.mp3` | The Kannada / English flood alert audio |
+
+```bash
+curl -s http://127.0.0.1:8001/api/krishi/chat \
+  -H "Content-Type: application/json" \
+  -d '{"question": "What causes yellow leaves in tomato plants?", "language": "kn"}'
+```
