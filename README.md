@@ -167,3 +167,11 @@ If there is no verified answer, it says so and points the farmer to the local ag
   <br/>
   <sub><b>The Chiguru landing page</b>: a scroll-driven 3D farm built with React Three Fiber, GSAP and Lenis</sub>
 </div>
+
+<br/>
+
+<div align="center">
+  <img src="docs/readme/kiosk.svg" width="80%" alt="The kiosk screen cycling through ready, listening, processing, speaking and the farm dashboard while the talk button is pressed" />
+  <br/>
+  <sub><b>The kiosk screen</b>, redrawn from the firmware's own layout and colours: ready → listening → processing → speaking → dashboard</sub>
+</div>
