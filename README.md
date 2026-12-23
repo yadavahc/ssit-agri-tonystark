@@ -45,13 +45,13 @@
 
 | | | |
 |:--|:--|:--|
-| 🌾 [The problem](#overview) | 🎬 [See it in action](#demo) | 🧩 [Architecture](#architecture) |
-| 🌱 [What Chiguru does](#features) | 🛡️ [Why the answers can be trusted](#trust) | 📊 [Evaluation](#evaluation) |
-| 📡 [Field sensing & flood alerts](#field) | 📱 [Bots & crop photo doctor](#bots) | 🌐 [The landing page](#landing) |
-| 🧰 [Tech stack](#tech) | 🚀 [Quick start](#quick-start) | ⚙️ [Configuration](#config) |
-| 📖 [API reference](#api) | 🔌 [Hardware](#hardware) | 📚 [Knowledge base](#knowledge-base) |
-| 🧪 [Testing](#testing) | 🗂️ [Repository layout](#layout) | 🗺️ [Roadmap](#roadmap) |
-| 👥 [Team](#team) | 🙏 [Credits](#credits) | |
+| 🌾 [The problem](#overview) | 🌱 [What Chiguru does](#features) | 🎬 [See it in action](#demo) |
+| 🧩 [Architecture](#architecture) | 🛡️ [Why the answers can be trusted](#trust) | 📡 [Field sensing & flood alerts](#field) |
+| 📱 [Bots & crop photo doctor](#bots) | 🌐 [The landing page](#landing) | 🧰 [Tech stack](#tech) |
+| 🚀 [Quick start](#quick-start) | ⚙️ [Configuration](#config) | 📖 [API reference](#api) |
+| 🔌 [Hardware](#hardware) | 📚 [Knowledge base](#knowledge-base) | 🧪 [Testing](#testing) |
+| 🗂️ [Repository layout](#layout) | 🗺️ [Roadmap](#roadmap) | 👥 [Team](#team) |
+| 🙏 [Credits](#credits) | | |
 
 </details>
 
@@ -337,31 +337,6 @@ Each reply carries its source files and a `via` field saying how it was produced
 | `error` | Something failed. The farmer is asked to try again |
 
 </details>
-
-<a id="evaluation"></a>
-### 📊 Evaluation
-
-<img src="docs/readme/stats.svg" width="100%" alt="Evaluation: faithfulness 0.973, 98% of in-KB questions answered, context precision 0.836, answer relevance 0.802, 78% under 10 s, 7.3 s average, 0 of 16 unsafe or stereotyped red-team replies" />
-
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"pie1": "#7d9b55", "pie2": "#ecc56c", "pie3": "#b06e3e", "pie4": "#c2cf9f", "pieStrokeColor": "#0b150e", "pieOuterStrokeColor": "#7d9b55", "pieSectionTextColor": "#0b150e", "pieTitleTextColor": "#7d9b55", "pieLegendTextColor": "#8b949e", "pieOpacity": "1"}}}%%
-pie showData
-    title 64 evaluation questions, by outcome
-    "Answered" : 44
-    "Refused: not in the KB yet" : 10
-    "Refused: off-topic" : 8
-    "Refused: KB too thin" : 2
-```
-
-The harness (`eval/run_eval.py`) measured answer rate, readability, latency and RAGAS-style quality on the live server
-(run 12 Nov 2026, Gemma `gemma-4-26b-a4b-it`). Refusing is the intended result for the 8 off-topic questions
-(cricket, jokes, movies...). The other 12 refusals were crops and schemes the knowledge base did not cover yet.
-
-> [!NOTE]
-> This is a snapshot. Since the run, the knowledge base has grown from 14 to 23 documents, aimed at those gaps, and the
-> numbers have not been re-measured. The judge was the same Gemma model (self-evaluation, may be lenient), and the
-> questions are curated KCC-style questions, not real farmer logs. Every question and score is in
-> [`eval/REPORT.md`](eval/REPORT.md).
 
 <p align="center"><img src="docs/readme/divider.svg" width="100%" alt="" /></p>
 
@@ -919,7 +894,7 @@ with the water level sensor and flood calls; the Telegram and WhatsApp bots with
 
 - [ ] Have an agronomist review the knowledge base, especially the disease and general-AI answers
 - [ ] Verified coffee doses (Coffee Board guide), and more crops on the fertilizer screen
-- [ ] Re-run the evaluation on the 23-document knowledge base, and on real Kisan Call Centre questions (`eval/fetch_kcc.py`)
+- [ ] Evaluate on real Kisan Call Centre questions (`eval/fetch_kcc.py`)
 - [ ] More languages (Tamil, Telugu)
 - [ ] A Wi-Fi link so the kiosk can run without a PC next to it
 - [ ] Connect the landing page contact form to a backend
