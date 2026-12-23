@@ -158,3 +158,12 @@ If there is no verified answer, it says so and points the farmer to the local ag
 </td>
 </tr>
 </table>
+
+<a id="demo"></a>
+## 🎬 See it in action
+
+<div align="center">
+  <img src="docs/readme/landing-tour.gif" width="92%" alt="A tour of the Chiguru landing page: the 3D farm hero, then the Your Land, Ask Chiguru, Device, Impact and Contact sections" />
+  <br/>
+  <sub><b>The Chiguru landing page</b>: a scroll-driven 3D farm built with React Three Fiber, GSAP and Lenis</sub>
+</div>
