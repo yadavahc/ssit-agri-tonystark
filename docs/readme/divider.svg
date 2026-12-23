@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="44" viewBox="0 0 1200 44" role="img" aria-label="section divider">
+<defs>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#7d9b55" stop-opacity="0"/><stop offset="0.3" stop-color="#7d9b55" stop-opacity="0.7"/>
+    <stop offset="0.5" stop-color="#ecc56c"/><stop offset="0.7" stop-color="#7d9b55" stop-opacity="0.7"/><stop offset="1" stop-color="#7d9b55" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="spark"><stop offset="0" stop-color="#fff6dc"/><stop offset="0.4" stop-color="#ecc56c" stop-opacity="0.8"/><stop offset="1" stop-color="#ecc56c" stop-opacity="0"/></radialGradient>
+</defs>
+<style>
+  .runner { animation: run 6s cubic-bezier(.65,0,.35,1) infinite; }
+  .runner.back { animation-name: runback; animation-delay: -3s; }
+  .halo { fill: none; stroke: #ecc56c; stroke-width: 1.2; transform-origin: 600px 22px; animation: halo 3s ease-out infinite; }
+  .leafs { transform-origin: 600px 29px; animation: sway 3.5s ease-in-out infinite alternate; }
+  @keyframes run { 0% { transform: translateX(80px); opacity: 0 } 10% { opacity: 1 } 45% { transform: translateX(560px); opacity: 0 } 100% { transform: translateX(560px); opacity: 0 } }
+  @keyframes runback { 0% { transform: translateX(1120px); opacity: 0 } 10% { opacity: 1 } 45% { transform: translateX(640px); opacity: 0 } 100% { transform: translateX(640px); opacity: 0 } }
+  @keyframes halo { from { opacity: .7; transform: scale(1) } to { opacity: 0; transform: scale(2.2) } }
+  @keyframes sway { from { transform: rotate(-6deg) } to { transform: rotate(6deg) } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+<rect x="40" y="21.25" width="1120" height="1.5" rx="0.75" fill="url(#line)"/>
+<circle class="runner" cx="0" cy="22" r="7" fill="url(#spark)"/>
+<circle class="runner back" cx="0" cy="22" r="7" fill="url(#spark)"/>
+<circle cx="600" cy="22" r="15" fill="#0f1d13" stroke="#ecc56c" stroke-opacity="0.6"/>
+<circle class="halo" cx="600" cy="22" r="15"/>
+<g class="leafs">
+  <path d="M600,30 L600,20" stroke="#9ef0a8" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M600,21 C597,14 591,13 590,14 C591,19 596,21 600,21 Z" fill="#9ef0a8"/>
+  <path d="M600,24 C603,17 609,16 610,17 C609,22 604,24 600,24 Z" fill="#7d9b55"/>
+</g>
+</svg>

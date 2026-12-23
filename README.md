@@ -35,6 +35,8 @@
 > language, using live readings from their own field. This repository holds the whole system: the 3D landing page, the
 > ESP32 kiosk firmware, the PC bridge, the Arduino UNO Q sensor app and the AI server.
 
+<p align="center"><img src="docs/readme/divider.svg" width="100%" alt="" /></p>
+
 <a id="overview"></a>
 ## 🌾 The problem
 
@@ -159,6 +161,8 @@ If there is no verified answer, it says so and points the farmer to the local ag
 </tr>
 </table>
 
+<p align="center"><img src="docs/readme/divider.svg" width="100%" alt="" /></p>
+
 <a id="demo"></a>
 ## 🎬 See it in action
 
@@ -175,6 +179,8 @@ If there is no verified answer, it says so and points the farmer to the local ag
   <br/>
   <sub><b>The kiosk screen</b>, redrawn from the firmware's own layout and colours: ready → listening → processing → speaking → dashboard</sub>
 </div>
+
+<p align="center"><img src="docs/readme/divider.svg" width="100%" alt="" /></p>
 
 <a id="architecture"></a>
 ## 🧩 Architecture
@@ -235,6 +241,8 @@ sequenceDiagram
     K->>F: Speaks the answer
     end
 ```
+
+<p align="center"><img src="docs/readme/divider.svg" width="100%" alt="" /></p>
 
 <a id="trust"></a>
 ## 🛡️ Why the answers can be trusted
@@ -334,6 +342,8 @@ The harness (`eval/run_eval.py`) measured answer rate, readability, latency and 
 > numbers have not been re-measured. The judge was the same Gemma model (self-evaluation, may be lenient), and the
 > questions are curated KCC-style questions, not real farmer logs. Every question and score is in
 > [`eval/REPORT.md`](eval/REPORT.md).
+
+<p align="center"><img src="docs/readme/divider.svg" width="100%" alt="" /></p>
 
 <a id="field"></a>
 ## 📡 Live field sensing & flood alerts
@@ -437,6 +447,8 @@ ignores any instructions written inside the photo.
 - ⚡ **Runs everywhere**: automatic quality tiers (GPU, memory, touch, screen size), adaptive resolution, `prefers-reduced-motion` support, and a painted fallback when WebGL is unavailable.
 - 🗣️ **Multilingual**: the name and copy appear in Indian scripts across the page.
 
+<p align="center"><img src="docs/readme/divider.svg" width="100%" alt="" /></p>
+
 <a id="tech"></a>
 ## 🧰 Tech stack
 
@@ -458,6 +470,8 @@ ignores any instructions written inside the photo.
 | 💬 **Channels** | Telegram Bot API (long polling), Meta WhatsApp Cloud API (webhook), Vobiz voice calls |
 | 🔌 **PC bridge** | pyserial, PyAudio, SciPy, HarfBuzz + FreeType (Kannada / Hindi bitmaps for the TFT), Win32 global hotkey |
 | 🛠️ **Tooling** | PowerShell launcher (`start.ps1`), `unittest`, ESP32 self-test script, evaluation harness |
+
+<p align="center"><img src="docs/readme/divider.svg" width="100%" alt="" /></p>
 
 <a id="quick-start"></a>
 ## 🚀 Quick start
@@ -622,6 +636,8 @@ Every setting is documented in [`.env.example`](.env.example) and in
 | `ALERT_CALL_ENABLED` / `ALERT_WATER_PERCENT` | `0` / `70` | Flood alert phone call and its threshold |
 | `PORT` | `8001` | Server port (Campus Mithra keeps 8000) |
 
+<p align="center"><img src="docs/readme/divider.svg" width="100%" alt="" /></p>
+
 <a id="api"></a>
 ## 📖 API reference
 
@@ -652,6 +668,8 @@ curl -s http://127.0.0.1:8001/api/krishi/chat \
   -H "Content-Type: application/json" \
   -d '{"question": "What causes yellow leaves in tomato plants?", "language": "kn"}'
 ```
+
+<p align="center"><img src="docs/readme/divider.svg" width="100%" alt="" /></p>
 
 <a id="hardware"></a>
 ## 🔌 Hardware
@@ -737,6 +755,8 @@ stateDiagram-v2
 Presses under 0.4 s are ignored, recording stops by itself at 15 s, and mic audio streams to the PC while the button is
 held, so nothing piles up in the ESP32's RAM.
 
+<p align="center"><img src="docs/readme/divider.svg" width="100%" alt="" /></p>
+
 <a id="knowledge-base"></a>
 ## 📚 Knowledge base
 
@@ -813,6 +833,8 @@ cd server; ..\.venv\Scripts\python -m unittest discover -s tests
 | Full pipeline without the board | `python krishi_client.py --ask "..." --esp32 none` |
 | Live sensor stream | `python scripts\soil_monitor.py` |
 | Poor recognition | Listen to `server/debug/last_kiosk_mic.wav` |
+
+<p align="center"><img src="docs/readme/divider.svg" width="100%" alt="" /></p>
 
 <a id="layout"></a>
 ## 🗂️ Repository layout
@@ -914,3 +936,7 @@ pipeline, pointed at agriculture.
 
 The landing page's footer contact details (`hello@chiguru.example`, `+91 80 0000 0000`) are placeholders, and the
 contact form only shows a confirmation.
+
+<br/>
+
+<img src="docs/readme/footer.svg" width="100%" alt="Grown with care for the farmers of Karnataka" />
