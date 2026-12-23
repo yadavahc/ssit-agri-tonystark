@@ -670,8 +670,8 @@ curl -s http://127.0.0.1:8001/api/krishi/chat \
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="docs/images/hardware/voice-kiosk.jpg" alt="The ESP32 voice kiosk prototype" /><br/><sub><b>Voice kiosk</b>: ESP32 DevKit, MAX98357A + speaker, INMP441 mic and an ILI9341 touch TFT showing the field readings in Kannada</sub></td>
-<td width="50%" align="center"><img src="docs/images/hardware/sensor-node.jpg" alt="The Arduino UNO Q sensor node" /><br/><sub><b>Sensor node</b>: Arduino UNO Q with a DHT11 on the mini breadboard and a soil-moisture probe in a tray of soil</sub></td>
+<td width="50%" align="center"><img src="docs/images/hardware/voice-kiosk.jpg" alt="The ESP32 voice kiosk on a breadboard, its touch screen showing the Smart Krishi dashboard" /><br/><sub><b>Voice kiosk</b>: ESP32 DevKit, MAX98357A + speaker, INMP441 mic and an ILI9341 touch TFT showing the live farm dashboard: temperature, humidity, soil moisture and a rain forecast</sub></td>
+<td width="50%" align="center"><img src="docs/images/hardware/sensor-node.jpg" alt="The Arduino UNO Q sensor node with a water level sensor, a DHT11 and a soil-moisture probe in a cup of soil" /><br/><sub><b>Sensor node</b>: Arduino UNO Q with a DHT11 on the mini breadboard, a soil-moisture probe in a cup of soil and a water level sensor beside a tin of water</sub></td>
 </tr>
 </table>
 
