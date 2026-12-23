@@ -436,3 +436,25 @@ ignores any instructions written inside the photo.
 - 🎥 **Scroll choreography**: GSAP + Lenis move the camera through a shot for every section, with floating glass cards tied to each one.
 - ⚡ **Runs everywhere**: automatic quality tiers (GPU, memory, touch, screen size), adaptive resolution, `prefers-reduced-motion` support, and a painted fallback when WebGL is unavailable.
 - 🗣️ **Multilingual**: the name and copy appear in Indian scripts across the page.
+
+<a id="tech"></a>
+## 🧰 Tech stack
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=react,ts,vite,threejs,python,fastapi,arduino,cpp,powershell&perline=9" alt="React, TypeScript, Vite, Three.js, Python, FastAPI, Arduino, C++, PowerShell" />
+</p>
+
+| Layer | Technologies |
+|---|---|
+| 🌐 **Landing page** | React 19, TypeScript, Vite 8, Three.js r187, React Three Fiber 9, drei 10, postprocessing, three-custom-shader-material, GSAP 3, Lenis, Fontsource (Fraunces, Manrope), oxlint |
+| 📟 **Kiosk firmware** | ESP32 DevKit (`esp32dev`), Arduino framework on `espressif32` 6.9, PlatformIO, TFT_eSPI, ESP-IDF I2S driver, QRCode |
+| 🔊 **Kiosk hardware** | INMP441 I2S microphone, MAX98357A I2S amplifier + speaker, ILI9341 (or ST7789) SPI TFT with XPT2046 touch, push button |
+| 🌡️ **Sensor node** | Arduino UNO Q (STM32U585 + Linux, App Lab), DHT11, HW-080 soil-moisture probe, water level sensor |
+| 🧠 **Server** | Python, FastAPI, Uvicorn, Pydantic, httpx, NumPy, scikit-learn (TF-IDF), PyAV, python-dotenv |
+| 🤖 **Language models** | Gemma 4 (`gemma-4-26b-a4b-it`, fallback `gemma-4-31b-it`) via Google AI Studio, or `gemma3:4b` on Ollama; Gemini for general answers and photo diagnosis |
+| 🔎 **Retrieval** | `gemini-embedding-001` + TF-IDF hybrid, cached on disk, with relevance gates |
+| 🗣️ **Speech** | Sarvam AI `saaras:v4` speech-to-text and translation, faster-whisper (offline option), Microsoft edge-tts (`en-IN-NeerjaNeural`, `kn-IN-SapnaNeural`, `hi-IN-SwaraNeural`) |
+| 📡 **Live data** | AGMARKNET mandi prices (data.gov.in), OpenWeatherMap |
+| 💬 **Channels** | Telegram Bot API (long polling), Meta WhatsApp Cloud API (webhook), Vobiz voice calls |
+| 🔌 **PC bridge** | pyserial, PyAudio, SciPy, HarfBuzz + FreeType (Kannada / Hindi bitmaps for the TFT), Win32 global hotkey |
+| 🛠️ **Tooling** | PowerShell launcher (`start.ps1`), `unittest`, ESP32 self-test script, evaluation harness |
