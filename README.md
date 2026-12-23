@@ -76,3 +76,85 @@ the question comes up.
 </td>
 </tr>
 </table>
+
+<a id="features"></a>
+## 🌱 What Chiguru does
+
+**Chiguru is an IoT farm assistant that a farmer simply talks to.**
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 🎙️
+**Push-to-talk kiosk**<br/>
+An ESP32 with a microphone, speaker and touch screen. Hold the button, ask, let go. No typing, no menus, no reading.
+
+</td>
+<td width="33%" valign="top">
+
+### 🗣️
+**Your language in, your language out**<br/>
+Kannada, Hindi or English, including code-mixed *Kanglish* and *Hinglish*. The answer comes back spoken in the same
+language.
+
+</td>
+<td width="33%" valign="top">
+
+### 📚
+**Grounded answers only**<br/>
+RAG with Gemma 4 over 23 curated documents. Every sentence and every number is checked against the sources before it
+is spoken.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🌡️
+**Knows your field**<br/>
+An Arduino UNO Q reports temperature, humidity, soil moisture and water level every 5 s, labelled online, stale,
+offline or test data.
+
+</td>
+<td valign="top">
+
+### 🧮
+**Fertilizer calculator**<br/>
+Urea, DAP and MOP per crop stage from official TNAU / UAS-B doses, adjusted by Soil Health Card or district soil
+ratings and today's rain forecast.
+
+</td>
+<td valign="top">
+
+### 🌊
+**Flood alert calls**<br/>
+When the water level crosses 70 %, the server phones the farmer and plays a Kannada and English voice alert.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 📱
+**On the farmer's phone**<br/>
+The same assistant on Telegram and WhatsApp, with typed questions and voice notes in all three languages.
+
+</td>
+<td valign="top">
+
+### 🩺
+**Crop photo doctor**<br/>
+Send a photo of a sick plant and get a diagnosis report (problem, cause, treatment, prevention) in English, Kannada
+and Hindi.
+
+</td>
+<td valign="top">
+
+### 🤝
+**Honest when unsure**<br/>
+If there is no verified answer, it says so and points the farmer to the local agriculture officer or KVK.
+
+</td>
+</tr>
+</table>
