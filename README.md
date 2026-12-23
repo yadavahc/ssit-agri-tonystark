@@ -458,3 +458,140 @@ ignores any instructions written inside the photo.
 | 💬 **Channels** | Telegram Bot API (long polling), Meta WhatsApp Cloud API (webhook), Vobiz voice calls |
 | 🔌 **PC bridge** | pyserial, PyAudio, SciPy, HarfBuzz + FreeType (Kannada / Hindi bitmaps for the TFT), Win32 global hotkey |
 | 🛠️ **Tooling** | PowerShell launcher (`start.ps1`), `unittest`, ESP32 self-test script, evaluation harness |
+
+<a id="quick-start"></a>
+## 🚀 Quick start
+
+| You need | For |
+|---|---|
+| **Node.js 20+** | the landing page |
+| **Python 3.13** (3.14 works for the server) | the AI server and the PC bridge |
+| **Windows** | `start.ps1`, the global hotkey and the Kannada TFT font (Nirmala UI). The server itself runs anywhere. |
+| **PlatformIO** | flashing the ESP32 kiosk |
+| **Arduino App Lab** | installing the UNO Q sensor app |
+| **API keys** | `GEMINI_API_KEY` (Google AI Studio) and `SARVAM_API_KEY`. Others are optional. |
+
+> [!TIP]
+> No hardware yet? Steps 1 and 2 are enough. Ask questions with
+> `python krishi_client.py --ask "When should I water my crops?" --esp32 none`, or `curl` the API directly.
+
+<details open>
+<summary><b>1 · 🌐 Landing page</b></summary>
+<br/>
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # production build in dist/
+npm run preview    # serve the production build
+```
+
+- Force a quality tier with `?quality=high|medium|low`.
+- Profile by switching subsystems off: `?off=grass,wheat,trees,post,shadows`.
+- Where to edit: copy in `src/ui/Sections.tsx`, the camera journey in `SHOTS_LANDSCAPE` / `SHOTS_PORTRAIT`
+  (`src/config/world.ts`), sky colours in `PALETTE` (`src/three/shaders/chunks.ts`), and brand colours and fonts in
+  the CSS variables at the top of `src/index.css`.
+
+</details>
+
+<details>
+<summary><b>2 · 🧠 AI server and kiosk link</b></summary>
+<br/>
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\pip install -r requirements.txt
+copy .env.example .env      # add GEMINI_API_KEY and SARVAM_API_KEY
+```
+
+Then start everything with one command:
+
+```powershell
+.\start.ps1                 # server window + kiosk client on COM9
+.\start.ps1 -Port COM5      # the ESP32 is on another port
+.\start.ps1 -NoEsp32        # no kiosk: PC earphone mic (Ctrl+Alt+4) and PC speakers
+```
+
+Or run the pieces by hand:
+
+```powershell
+cd server; ..\.venv\Scripts\python app.py                         # http://127.0.0.1:8001
+..\.venv\Scripts\python krishi_client.py --esp32 COM9              # from the project root
+..\.venv\Scripts\python krishi_client.py --ask "When should I water my crops?" --esp32 none
+python scripts\esp32_selftest.py --port COM9                       # screen + speaker test, no server
+```
+
+On macOS or Linux, the server alone runs with `python -m venv .venv && source .venv/bin/activate`,
+`pip install -r requirements.txt`, then `cd server && python app.py` (PyAudio needs PortAudio installed).
+
+</details>
+
+<details>
+<summary><b>3 · 📟 Flash the ESP32 kiosk</b></summary>
+<br/>
+
+Close anything holding the COM port first (a serial monitor or a running client).
+
+```powershell
+cd firmware
+pio run -t upload           # COM9, as set in platformio.ini
+pio device monitor          # 921600 baud; expect "[esp] Smart Krishi kiosk - push-to-talk"
+```
+
+If the screen is blank or the colours are wrong, flash the ST7789 build instead: `pio run -e mithra_st7789 -t upload`.
+The TFT shows **PC offline** until the PC app is running, which is correct.
+
+</details>
+
+<details>
+<summary><b>4 · 🌡️ Connect the UNO Q sensor node</b></summary>
+<br/>
+
+The App Lab app in `unoq/smart-krishi-sensors/` reads the sensors and posts each reading to the server. Its server
+address, device token and calibration live in `python/config.json` on the board only (copy `config.example.json`),
+never in the repository. Generate a token for `KRISHI_SENSOR_TOKEN` with:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(24))"
+```
+
+You can also post a reading by hand:
+
+```bash
+curl -X POST http://<PC-IP>:8001/api/krishi/sensors \
+  -H "Content-Type: application/json" -H "Authorization: Bearer <KRISHI_SENSOR_TOKEN>" \
+  -d '{"device_id": "unoq_soil_01", "temperature_c": 28.5, "humidity_percent": 31, "soil_moisture_percent": 42, "soil_sensor_valid": true}'
+```
+
+Installation, calibration and the payload format are in **[docs/SMART_KRISHI_GUIDE.md](docs/SMART_KRISHI_GUIDE.md)**.
+
+</details>
+
+<details>
+<summary><b>5 · 💬 Telegram and WhatsApp bots (optional)</b></summary>
+<br/>
+
+**Telegram**: open **@BotFather**, send `/newbot`, put the token in `.env` as `TELEGRAM_BOT_TOKEN` and restart the
+server. The log shows `Chat bots: Telegram on`. `TELEGRAM_ALLOWED_CHATS` can limit who uses it.
+
+**WhatsApp**: create a Meta app with WhatsApp, set `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`,
+`WHATSAPP_APP_SECRET` and a `WHATSAPP_VERIFY_TOKEN` of your choice, then expose the server over HTTPS:
+
+```bash
+cloudflared tunnel --url http://localhost:8001
+# webhook URL: https://<tunnel>/api/krishi/whatsapp/webhook  (subscribe to "messages")
+```
+
+Step-by-step setup is in the [guide](docs/SMART_KRISHI_GUIDE.md#telegram-and-whatsapp-bots-serverbotspy).
+
+</details>
+
+<details>
+<summary><b>6 · 🌊 Flood alert calls (optional)</b></summary>
+<br/>
+
+Set `ALERT_CALL_ENABLED=1`, the Vobiz credentials (`VOBIZ_AUTH_ID`, `VOBIZ_AUTH_TOKEN`, `VOBIZ_FROM`), the farmer's
+number in `ALERT_CALL_TO`, and `ALERT_PUBLIC_URL`, the public HTTPS address of the server (the same tunnel), which
+Vobiz fetches the alert audio from. `ALERT_WATER_PERCENT` (70) and `ALERT_COOLDOWN_MIN` (30) tune when it calls.
+
+</details>
