@@ -595,3 +595,29 @@ number in `ALERT_CALL_TO`, and `ALERT_PUBLIC_URL`, the public HTTPS address of t
 Vobiz fetches the alert audio from. `ALERT_WATER_PERCENT` (70) and `ALERT_COOLDOWN_MIN` (30) tune when it calls.
 
 </details>
+
+<a id="config"></a>
+### ⚙️ Configuration
+
+Every setting is documented in [`.env.example`](.env.example) and in
+**[docs/SMART_KRISHI_GUIDE.md](docs/SMART_KRISHI_GUIDE.md)**. The ones you are most likely to touch:
+
+| Setting | Default | Purpose |
+|---|---|---|
+| `LLM_BACKEND` | `gemini` | `gemini` (Google AI Studio) or `ollama` (local, offline) |
+| `GEMINI_MODEL` / `GEMINI_FALLBACK_MODEL` | `gemma-4-26b-a4b-it` / `gemma-4-31b-it` | Gemma models to call |
+| `EMBED_MODEL` | `gemini-embedding-001` | Empty = TF-IDF keyword matching only |
+| `STT_PROVIDER` | `sarvam` | `sarvam` (best for Kannada) or `whisper` (offline) |
+| `KIOSK_LANGUAGES` | `en,kn,hi` | Languages the kiosk replies in |
+| `KIOSK_VOLUME` / `KIOSK_LOUDNESS` | `70` / `2` | Speaker volume and soft-limiter drive |
+| `KRISHI_SENSOR_TOKEN` | empty | Token the sensor node must send. Empty = sensor ingestion off |
+| `SENSOR_STALE_S` / `SENSOR_OFFLINE_S` | `30` / `120` | When a reading counts as stale / offline |
+| `KRISHI_REGION` | `bengaluru` | Farm district: soil ratings, weather, nearby markets |
+| `WEATHER_API_KEY` | empty | OpenWeatherMap key for the weather strip and rain alert |
+| `DATA_GOV_IN_API_KEY` | empty | Free data.gov.in key for today's AGMARKNET crop prices |
+| `GENERAL_AI` / `GENERAL_MODEL` | `1` / `gemini-3-flash-preview` | General-knowledge answers when the knowledge base has none |
+| `VISION_MODEL` | `gemini-3-flash-preview` | Crop photo diagnosis model |
+| `TELEGRAM_BOT_TOKEN` | empty | Turns the Telegram bot on |
+| `WHATSAPP_TOKEN` + 3 more | empty | Turns the WhatsApp bot on (all four must be set) |
+| `ALERT_CALL_ENABLED` / `ALERT_WATER_PERCENT` | `0` / `70` | Flood alert phone call and its threshold |
+| `PORT` | `8001` | Server port (Campus Mithra keeps 8000) |
