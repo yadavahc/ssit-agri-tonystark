@@ -867,3 +867,50 @@ cd server; ..\.venv\Scripts\python -m unittest discover -s tests
 ```
 
 </details>
+
+<a id="roadmap"></a>
+## 🗺️ Roadmap
+
+**Working today**: the landing page; the AI server and its API; the PC bridge and the kiosk firmware (push-to-talk,
+stop on press, touch screen, Kannada / Hindi screens, dashboard, fertilizer pages, star rating); the UNO Q sensor node
+with the water level sensor and flood calls; the Telegram and WhatsApp bots with crop photo diagnosis.
+
+- [ ] Have an agronomist review the knowledge base, especially the disease and general-AI answers
+- [ ] Verified coffee doses (Coffee Board guide), and more crops on the fertilizer screen
+- [ ] Re-run the evaluation on the 23-document knowledge base, and on real Kisan Call Centre questions (`eval/fetch_kcc.py`)
+- [ ] More languages (Tamil, Telugu)
+- [ ] A Wi-Fi link so the kiosk can run without a PC next to it
+- [ ] Connect the landing page contact form to a backend
+
+<a id="team"></a>
+## 👥 Team
+
+<table>
+<tr>
+<td align="center" width="50%">
+  <a href="https://github.com/yadavahc"><img src="https://github.com/yadavahc.png?size=160" width="96" alt="Yadava H C" /></a><br/>
+  <b>Yadava H C</b><br/>
+  <sub>Chiguru landing page and 3D scene</sub>
+</td>
+<td align="center" width="50%">
+  <a href="https://github.com/Pavankumarh0"><img src="https://github.com/Pavankumarh0.png?size=160" width="96" alt="Pavan Kumar H" /></a><br/>
+  <b>Pavan Kumar H</b><br/>
+  <sub>Smart Krishi kiosk, firmware and AI server</sub>
+</td>
+</tr>
+</table>
+
+The kiosk is built on the team's earlier **Campus Mithra** voice kiosk: the same board, wiring, USB protocol and server
+pipeline, pointed at agriculture.
+
+<a id="credits"></a>
+## 🙏 Credits and licences
+
+- Farmer, cows, windmill, barn, silo, fence, hay bales and trees: **Quaternius**, CC0 (via poly.pizza)
+- Tractor: **Poly by Google**, CC-BY 3.0 (attribution kept in the page footer)
+- Soil and grass textures: **Poly Haven** (`brown_mud_02`, `grass_ground`), CC0
+- Fonts: Fraunces and Manrope (SIL Open Font License), self-hosted via Fontsource
+- Speech and language: Sarvam AI, Microsoft edge-tts. Language models: Google Gemma and Gemini
+
+The landing page's footer contact details (`hello@chiguru.example`, `+91 80 0000 0000`) are placeholders, and the
+contact form only shows a confirmation.
