@@ -191,3 +191,47 @@ channel.
 <br/>
 <img src="docs/images/architecture.svg" width="100%" alt="Chiguru · Smart Krishi system architecture" />
 </details>
+
+### 🔁 One question, end to end
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor F as Farmer
+    participant K as ESP32 kiosk
+    participant C as krishi_client.py
+    participant S as FastAPI server
+    participant X as Cloud APIs
+
+    rect rgba(125, 155, 85, 0.14)
+    Note over F,C: Listen
+    F->>K: Holds the button and asks (Kannada)
+    K->>C: REC:START, then MIC: audio chunks over USB
+    F->>K: Releases the button
+    K->>C: REC:END
+    end
+
+    rect rgba(236, 197, 108, 0.14)
+    Note over C,X: Think
+    C->>S: POST /api/krishi/transcribe (WAV)
+    S->>X: Sarvam speech-to-text, language detection, translation to English
+    S-->>C: text, language, English version
+    C->>K: Q: the question (shown on the TFT)
+    C->>S: POST /api/krishi/chat
+    S->>S: Retrieve KB chunks (+ latest sensor reading)
+    S->>X: Gemma 4 with the retrieved context
+    S->>S: Grounding check on every sentence and number
+    S->>X: Sarvam translation back to Kannada
+    S-->>C: answer, sources, via, audio_id
+    end
+
+    rect rgba(158, 240, 168, 0.14)
+    Note over F,S: Speak
+    C->>K: R: sources and A: answer (shown on the TFT)
+    C->>S: GET /api/krishi/audio/ID.s16
+    S->>X: edge-tts Kannada neural voice
+    S-->>C: 16 kHz 16-bit PCM
+    C->>K: AUD: speech, sent only as the ESP32 grants credit
+    K->>F: Speaks the answer
+    end
+```
