@@ -652,3 +652,87 @@ curl -s http://127.0.0.1:8001/api/krishi/chat \
   -H "Content-Type: application/json" \
   -d '{"question": "What causes yellow leaves in tomato plants?", "language": "kn"}'
 ```
+
+<a id="hardware"></a>
+## 🔌 Hardware
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/images/hardware/voice-kiosk.jpg" alt="The ESP32 voice kiosk prototype" /><br/><sub><b>Voice kiosk</b>: ESP32 DevKit, MAX98357A + speaker, INMP441 mic and an ILI9341 touch TFT showing the field readings in Kannada</sub></td>
+<td width="50%" align="center"><img src="docs/images/hardware/sensor-node.jpg" alt="The Arduino UNO Q sensor node" /><br/><sub><b>Sensor node</b>: Arduino UNO Q with a DHT11 on the mini breadboard and a soil-moisture probe in a tray of soil</sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>🧷 Kiosk wiring (ESP32)</b></summary>
+<br/>
+
+> [!WARNING]
+> Power the ESP32 from USB only, and never put 5 V on a GPIO pin. All grounds are joined.
+
+| ESP32 | Connects to | Notes |
+|---|---|---|
+| 3V3 | TFT VCC + LED, INMP441 VDD and L/R, MAX98357A SD | 3.3 V |
+| 5V (VIN) | MAX98357A VIN | The amplifier runs from USB 5 V |
+| GPIO5 / 2 / 4 | TFT CS / DC / RESET | |
+| GPIO23 / 18 / 19 | TFT MOSI / SCK / MISO | SPI |
+| GPIO14 / 15 / 32 | INMP441 SCK / WS / SD | I2S0, microphone in |
+| GPIO26 / 25 / 22 | MAX98357A BCLK / LRC / DIN | I2S1, speaker out |
+| GPIO27 | Talk button → GND | `INPUT_PULLUP`, active low |
+
+The full pin map, touch wiring and a troubleshooting table are in **[docs/HARDWARE.md](docs/HARDWARE.md)**.
+
+</details>
+
+<details>
+<summary><b>🧷 Sensor node wiring (UNO Q)</b></summary>
+<br/>
+
+| UNO Q | Sensor | Notes |
+|---|---|---|
+| D2 | DHT11 DATA | Air temperature (°C) and relative humidity (%) |
+| A0 | HW-080 soil probe AO | 3.3 V supply; sent as raw 14-bit ADC, % only after calibration |
+| A1 | Water level sensor S | Powered from 3.3 V so A1 never sees more than 3.3 V |
+| GND | All sensors | Common ground |
+
+</details>
+
+<details>
+<summary><b>📶 USB line protocol (921 600 baud)</b></summary>
+<br/>
+
+| Line | Direction | Meaning |
+|---|---|---|
+| `HB` | PC → kiosk | Heartbeat. The kiosk shows **PC offline** if these stop |
+| `REC:START` · `MIC:` · `REC:END` | kiosk → PC | Button pressed, microphone audio chunks, button released |
+| `Q:` · `A:` · `R:` | PC → kiosk | Question, answer and sources for the TFT |
+| `GQ:` · `GA:` · `GR:` | PC → kiosk | The same as 1-bit bitmaps, for Kannada / Hindi script |
+| `AUD:` · `C:` | both | Speech audio from the PC, paced by credit from the kiosk's 32 KB buffer |
+| `D:` | PC → kiosk | A dashboard line: sensor readings, status and weather |
+
+</details>
+
+The kiosk is a small state machine (`firmware/src/main.cpp`):
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "PC offline" as Offline
+    state "ready" as Ready
+    state "LISTENING" as Listening
+    state "PROCESSING" as Processing
+    state "SPEAKING" as Speaking
+    state "Dashboard" as Dash
+    [*] --> Offline: power on
+    Offline --> Ready: heartbeat from the PC
+    Ready --> Listening: hold the button
+    Dash --> Listening: hold the button
+    Listening --> Processing: let go, or 15 s
+    Processing --> Speaking: answer arrives
+    Speaking --> Ready: done, or press to stop
+    Ready --> Dash: tap
+    Ready --> Offline: heartbeats stop
+```
+
+Presses under 0.4 s are ignored, recording stops by itself at 15 s, and mic audio streams to the PC while the button is
+held, so nothing piles up in the ESP32's RAM.
