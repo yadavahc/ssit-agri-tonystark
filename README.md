@@ -415,3 +415,24 @@ The vision model is `gemini-3-flash-preview`, falling back to `gemini-flash-lite
 vision model. The photo prompt (`server/vision.py`) keeps it honest: it diagnoses only what is visible, gives two likely
 causes when unsure, suggests organic remedies before chemical ones, never invents a dose ("as per the label"), and
 ignores any instructions written inside the photo.
+
+<a id="landing"></a>
+## 🌐 The landing page
+
+<table>
+<tr>
+<td width="38%"><img src="docs/images/screenshots/02-your-land.jpg" alt="Your land, in your language" /><br/><sub><b>01 · Your land</b>, in your language</sub></td>
+<td width="38%"><img src="docs/images/screenshots/03-ask-chiguru.jpg" alt="Just ask, in your own words" /><br/><sub><b>02 · Ask Chiguru</b>, in your own words</sub></td>
+<td width="24%" rowspan="2" align="center"><img src="docs/images/screenshots/07-mobile.jpg" alt="The landing page on a phone" /><br/><sub><b>On a phone</b></sub></td>
+</tr>
+<tr>
+<td><img src="docs/images/screenshots/04-device.jpg" alt="Smart sensors, a familiar voice" /><br/><sub><b>03 · The device</b>: smart sensors, a familiar voice</sub></td>
+<td><img src="docs/images/screenshots/05-impact.jpg" alt="Why Chiguru" /><br/><sub><b>04 · Why Chiguru</b></sub></td>
+</tr>
+</table>
+
+- 🌄 **A living farm**: procedural terrain, sky and fog shaders, with instanced grass, wheat, flowers and crop rows that sway in the wind and part under the pointer.
+- 🧑‍🌾 **Characters**: an animated farmer who waves on click and follows the cursor, grazing cows, a tractor with exhaust and dust, a windmill, birds, butterflies and pollen.
+- 🎥 **Scroll choreography**: GSAP + Lenis move the camera through a shot for every section, with floating glass cards tied to each one.
+- ⚡ **Runs everywhere**: automatic quality tiers (GPU, memory, touch, screen size), adaptive resolution, `prefers-reduced-motion` support, and a painted fallback when WebGL is unavailable.
+- 🗣️ **Multilingual**: the name and copy appear in Indian scripts across the page.
