@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+<title id="title">Live field readings from the UNO Q sensor node</title>
+<desc id="desc">Cards show air temperature 28.2 degrees and humidity 62 percent from the DHT11, soil moisture 42 percent from the soil probe, and a water level tank. When the water rises above 70 percent the status changes to flood risk and the server phones the farmer with a Kannada and English voice alert.</desc>
+<defs>
+  <linearGradient id="gauge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d9b55"/><stop offset="1" stop-color="#9ef0a8"/></linearGradient>
+</defs>
+<style>
+  .merc { transform-box: fill-box; transform-origin: bottom; animation: merc 12s ease-in-out infinite; }
+  .hum { animation: hum 12s ease-in-out infinite; }
+  .wx26 { animation: wx26 2.4s linear infinite; }
+  .wx52 { animation: wx52 3.2s linear infinite; }
+  .gauge { animation: gauge 12s ease-in-out infinite; }
+  .live { animation: blink 1.6s ease-in-out infinite; }
+  .halo { fill: none; stroke: #9ef0a8; stroke-width: 1.4; transform-origin: 62px 82px; animation: halo 2s ease-out infinite; }
+  .ringw { animation: ringw 1.4s ease-out infinite; } .r2 { animation-delay: .7s }
+  .shake { animation: shake .5s ease-in-out infinite; }
+  @keyframes merc { 0% { transform: scaleY(.45) } 16% { transform: scaleY(1) } 90% { transform: scaleY(1) } 100% { transform: scaleY(.45) } }
+  @keyframes hum { 0% { transform: translateY(60px) } 16% { transform: none } 90% { transform: none } 100% { transform: translateY(60px) } }
+  @keyframes wx26 { from { transform: translateX(0) } to { transform: translateX(-26px) } }
+  @keyframes wx52 { from { transform: translateX(0) } to { transform: translateX(-52px) } }
+  @keyframes gauge { 0% { stroke-dashoffset: 339.3 } 16% { stroke-dashoffset: 196.8 } 90% { stroke-dashoffset: 196.8 } 100% { stroke-dashoffset: 339.3 } }
+  @keyframes blink { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+  @keyframes halo { from { opacity: .8; transform: scale(1) } to { opacity: 0; transform: scale(3) } }
+  @keyframes ringw { from { opacity: .9; transform: scale(1) } to { opacity: 0; transform: scale(1.9) } }
+  @keyframes shake { 0%,100% { transform: rotate(-10deg) } 50% { transform: rotate(10deg) } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+<rect width="1280" height="420" rx="24" fill="#0d1810"/>
+<rect x="0.5" y="0.5" width="1279" height="419" rx="23.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="48" y="58" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" letter-spacing="3" fill="#ecc56c">LIVE FIELD · ARDUINO UNO Q SENSOR NODE</text>
+<text x="1232" y="58" text-anchor="end" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" fill="#6f7f68">POST /api/krishi/sensors · every 5 s · Bearer token</text>
+<rect x="48" y="70" width="262" height="24" rx="12" fill="#9ef0a8" fill-opacity="0.1"/>
+<circle class="halo" cx="62" cy="82" r="4"/>
+<circle class="live" cx="62" cy="82" r="4" fill="#9ef0a8"/>
+<text x="74" y="86.5" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9ef0a8">online · updated 4 s ago · unoq_soil_01</text>
+  <g>
+    <rect x="48" y="104" width="260" height="270" rx="18" fill="#142519" stroke="#c2cf9f" stroke-opacity="0.18"/>
+    <text x="70" y="138" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="2" fill="#c2cf9f">TEMPERATURE</text>
+    <rect x="218" y="154" width="26" height="120" rx="13" fill="#0d1810" stroke="#c2cf9f" stroke-opacity="0.3"/>
+    <circle cx="231" cy="276" r="20" fill="#0d1810" stroke="#c2cf9f" stroke-opacity="0.3"/>
+    <rect class="merc" x="225" y="188" width="12" height="90" rx="6" fill="#b06e3e"/>
+    <circle cx="231" cy="276" r="14" fill="#b06e3e"/>
+    <line x1="198" x2="210" y1="166" y2="166" stroke="#c2cf9f" stroke-opacity="0.35"/><line x1="198" x2="210" y1="190" y2="190" stroke="#c2cf9f" stroke-opacity="0.35"/><line x1="198" x2="210" y1="214" y2="214" stroke="#c2cf9f" stroke-opacity="0.35"/><line x1="198" x2="210" y1="238" y2="238" stroke="#c2cf9f" stroke-opacity="0.35"/><line x1="198" x2="210" y1="262" y2="262" stroke="#c2cf9f" stroke-opacity="0.35"/>
+    <text x="70" y="328" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#f5f0e4">28.2<tspan font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18" dx="4" fill="#a9b89a">°C</tspan></text>
+    <text x="70" y="354" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">air · DHT11</text>
+  </g>
+  <g>
+    <rect x="328" y="104" width="260" height="270" rx="18" fill="#142519" stroke="#c2cf9f" stroke-opacity="0.18"/>
+    <text x="350" y="138" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="2" fill="#c2cf9f">HUMIDITY</text>
+    <clipPath id="dropclip"><path d="M511,158 C533,190 550,214 550,240 C550,264 532,282 511,282 C490,282 472,264 472,240 C472,214 489,190 511,158 Z"/></clipPath>
+    <path d="M511,158 C533,190 550,214 550,240 C550,264 532,282 511,282 C490,282 472,264 472,240 C472,214 489,190 511,158 Z" fill="#0d1810" stroke="#c2cf9f" stroke-opacity="0.3"/>
+    <g clip-path="url(#dropclip)"><g class="hum"><g class="wx26"><path d="M458,324 L458,104 L458,205 L462,207.5 L466,207.8 L470,205.7 L474,203 L478,202 L482,203.6 L486,206.4 L490,208 L494,207 L498,204.3 L502,202.2 L506,202.5 L510,205 L514,207.5 L518,207.8 L522,205.7 L526,203 L530,202 L534,203.6 L538,206.4 L542,208 L546,207 L550,204.3 L554,202.2 L558,202.5 L562,205 L566,207.5 L570,207.8 L574,205.7 L578,203 L582,202 L586,203.6 L590,206.4 L594,208 L598,207 L602,204.3 L606,202.2 L610,202.5 L614,205 L618,207.5 L618,324 Z" fill="#3aa9f8" fill-opacity="0.75"/></g></g></g>
+    <text x="350" y="328" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#f5f0e4">62<tspan font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18" dx="4" fill="#a9b89a">%</tspan></text>
+    <text x="350" y="354" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">relative humidity · DHT11</text>
+  </g>
+  <g>
+    <rect x="608" y="104" width="260" height="270" rx="18" fill="#142519" stroke="#c2cf9f" stroke-opacity="0.18"/>
+    <text x="630" y="138" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="2" fill="#c2cf9f">SOIL MOISTURE</text>
+    <circle cx="790" cy="216" r="54" fill="none" stroke="#0d1810" stroke-width="14"/>
+    <circle class="gauge" cx="790" cy="216" r="54" fill="none" stroke="url(#gauge)" stroke-width="14" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="196.8" transform="rotate(-90 790 216)"/>
+    <text x="790" y="222" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#9ef0a8">moist</text>
+    <text x="630" y="328" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#f5f0e4">42<tspan font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18" dx="4" fill="#a9b89a">%</tspan></text>
+    <text x="630" y="354" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">HW-080 probe · calibrated %</text>
+  </g>
+  <g>
+    <rect x="888" y="104" width="344" height="270" rx="18" fill="#142519" stroke="#c2cf9f" stroke-opacity="0.18"/>
+    <text x="910" y="138" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="2" fill="#c2cf9f">WATER LEVEL</text>
+    <clipPath id="tankclip"><rect x="914" y="156" width="104" height="176" rx="12"/></clipPath>
+    <rect x="914" y="156" width="104" height="176" rx="12" fill="#0d1810" stroke="#c2cf9f" stroke-opacity="0.3"/>
+    <g clip-path="url(#tankclip)">
+      <g><animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite" values="914 279.2; 914 187.7; 914 187.7; 914 279.2" keyTimes="0;0.55;0.88;1" calcMode="spline" keySplines=".45 0 .55 1; 0 0 1 1; .45 0 .55 1"/>
+        <g class="wx52"><path d="M0,186 L0,0 L0,0 L4,1.5 L8,2.6 L12,3.2 L16,3 L20,2.1 L24,0.8 L28,-0.8 L32,-2.1 L36,-3 L40,-3.2 L44,-2.6 L48,-1.5 L52,0 L56,1.5 L60,2.6 L64,3.2 L68,3 L72,2.1 L76,0.8 L80,-0.8 L84,-2.1 L88,-3 L92,-3.2 L96,-2.6 L100,-1.5 L104,0 L108,1.5 L112,2.6 L116,3.2 L120,3 L124,2.1 L128,0.8 L132,-0.8 L136,-2.1 L140,-3 L144,-3.2 L148,-2.6 L152,-1.5 L156,0 L160,1.5 L164,2.6 L168,3.2 L172,3 L176,2.1 L180,0.8 L184,-0.8 L188,-2.1 L192,-3 L196,-3.2 L200,-2.6 L204,-1.5 L208,0 L208,186 Z" fill="#3aa9f8" fill-opacity="0.8"/></g>
+      </g>
+    </g>
+    <line x1="906" x2="1026" y1="208.8" y2="208.8" stroke="#b06e3e" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text x="1032" y="212.8" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#b06e3e">70 %</text>
+    <g>
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.42;0.44;0.9;0.92;1"/>
+      <rect x="1074" y="168" width="132" height="30" rx="15" fill="#9ef0a8" fill-opacity="0.12" stroke="#9ef0a8" stroke-opacity="0.5"/>
+      <text x="1140" y="188" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" letter-spacing="1.5" fill="#9ef0a8">NORMAL</text>
+      <text x="1074" y="228" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a9b89a">Level is checked</text>
+      <text x="1074" y="246" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a9b89a">on every reading.</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.42;0.44;0.9;0.92;1"/>
+      <rect x="1074" y="168" width="132" height="30" rx="15" fill="#b06e3e" fill-opacity="0.22" stroke="#b06e3e"/>
+      <text x="1140" y="188" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" letter-spacing="1.5" fill="#ffb38a">FLOOD RISK</text>
+      <g transform="translate(1094,238)">
+        <circle r="18" fill="#b06e3e" fill-opacity="0.25"/>
+        <circle class="ringw" r="18" fill="none" stroke="#ffb38a" stroke-width="1.5"/>
+        <circle class="ringw r2" r="18" fill="none" stroke="#ffb38a" stroke-width="1.5"/>
+        <g class="shake"><path d="M-7,-7 C-9,-1 -2,9 7,9 L8,4 L3,2 L1,4 C-2,3 -4,1 -5,-2 L-3,-4 L-5,-9 Z" stroke="#ffd2b8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g>
+      <text x="1122" y="234" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#f5f0e4">Calling the farmer</text>
+      <text x="1122" y="252" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#a9b89a"><tspan font-family="'Noto Sans Kannada', 'Nirmala UI', 'Kannada Sangam MN', Tunga, sans-serif">ಕನ್ನಡ</tspan> + English · Vobiz</text>
+    </g>
+    <text x="1074" y="328" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#f5f0e4">Flood alert</text>
+    <text x="1074" y="354" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">server/alerts.py</text>
+  </g>
+</svg>

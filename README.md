@@ -334,3 +334,36 @@ The harness (`eval/run_eval.py`) measured answer rate, readability, latency and 
 > numbers have not been re-measured. The judge was the same Gemma model (self-evaluation, may be lenient), and the
 > questions are curated KCC-style questions, not real farmer logs. Every question and score is in
 > [`eval/REPORT.md`](eval/REPORT.md).
+
+<a id="field"></a>
+## 📡 Live field sensing & flood alerts
+
+<img src="docs/readme/field.svg" width="100%" alt="Live field readings: temperature, humidity, soil moisture and a water tank that rises past the 70% line, turning the status to flood risk and calling the farmer" />
+
+The UNO Q's STM32 side samples the sensors (median of 15 reads, validity checks, fault flags) and hands each reading
+to its Linux side, which posts the newest one to the server every 5 s with a device token. **Nothing is invented**:
+
+- a measurement the device could not take is `null`, and the soil percentage stays `null` until the probe is calibrated;
+- readings older than 30 s are labelled **stale**, older than 120 s **offline**, and every answer says which;
+- after an outage the node sends only the newest reading, backing off from 2 s to 30 s, never a backlog.
+
+When the water level sensor crosses `ALERT_WATER_PERCENT`, `server/alerts.py` phones the farmer:
+
+```mermaid
+sequenceDiagram
+    participant U as UNO Q water sensor
+    participant S as FastAPI server
+    participant V as Vobiz
+    actor F as Farmer's phone
+
+    U->>S: POST /api/krishi/sensors (water level 78 %)
+    S->>S: alerts.check: above ALERT_WATER_PERCENT (70)?
+    S->>V: Place a call to ALERT_CALL_TO
+    V->>F: Rings the farmer
+    V->>S: Fetch /api/krishi/alert/answer
+    S-->>V: Play the Kannada alert, then the English one
+    V->>F: Ramanna, the water level in your farm has increased...
+    Note over S: While the level stays high, it calls again at most every 30 minutes
+```
+
+Vobiz's own text-to-speech has no Kannada voice, so both messages are MP3s made with the kiosk's edge-tts voices.
