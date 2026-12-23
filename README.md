@@ -235,3 +235,77 @@ sequenceDiagram
     K->>F: Speaks the answer
     end
 ```
+
+<a id="trust"></a>
+## 🛡️ Why the answers can be trusted
+
+Farmers act on what they hear, so the server is built to **refuse rather than guess**. Every question, from the
+kiosk, Telegram or WhatsApp, takes the same route through `server/app.py`:
+
+```mermaid
+flowchart TD
+    Q(["Farmer's question<br/>voice, text or chat"]) --> R["Hybrid retrieval<br/>embeddings + TF-IDF"]
+    R --> L{"Live data<br/>needed?"}
+    L -->|weather| W["OpenWeatherMap<br/>forecast"]
+    L -->|price| P["AGMARKNET<br/>mandi prices"]
+    L -->|my field| S["UNO Q reading<br/>online · stale · offline"]
+    W --> C
+    P --> C
+    S --> C
+    L -->|no| K{"Relevant<br/>KB chunks?"}
+    K -->|yes| C["KB chunks +<br/>a separate LIVE section"]
+    K -->|no| G
+    C --> M["Gemma 4<br/>context-only rules"]
+    M --> N{"Replied<br/>NOT_IN_KB?"}
+    N -->|no| V{"Grounding check:<br/>is every sentence<br/>and number sourced?"}
+    N -->|yes| G
+    V -->|pass| A(["Grounded answer<br/>+ sources + safety line"])
+    V -->|fail| G{"General Gemini:<br/>is it about farming?"}
+    G -->|yes, no quantities| GA(["General answer<br/>via: general"])
+    G -->|no| U(["Honest fallback<br/>ask your KVK / farming only"])
+    A --> T["Translate to Kannada / Hindi<br/>+ edge-tts voice"]
+    GA --> T
+
+    classDef core fill:#122117,stroke:#7d9b55,color:#f5f0e4
+    classDef live fill:#1a3022,stroke:#9ef0a8,color:#f5f0e4
+    classDef check fill:#3b2a12,stroke:#ecc56c,color:#f6dc98
+    classDef good fill:#1f4a2a,stroke:#9ef0a8,color:#ffffff
+    classDef stop fill:#4a2418,stroke:#b06e3e,color:#f5f0e4
+    class Q,R,C,M,T core
+    class W,P,S live
+    class L,K,N,V,G check
+    class A,GA good
+    class U stop
+```
+
+| | Safeguard | How it works |
+|:-:|:--|:--|
+| 📄 | **Context only** | The prompt (`server/prompts.py`) lets Gemma answer only from the retrieved knowledge-base sections. Anything else returns `NOT_IN_KB`. |
+| 🚫 | **No invented doses** | Gemma may not state a fertilizer, manure, pesticide or water quantity unless that exact figure is in the context, and may not name a product the context does not name. |
+| 🔍 | **Grounding check** | `server/grounding.py` verifies that every answer sentence, and every number, appears in the retrieved text. A failing answer keeps only its grounded sentences, or is replaced. |
+| 🏷️ | **Labelled live data** | Sensor readings, weather and prices reach Gemma in their own `LIVE SENSOR READINGS` section, marked `STALE`, `OFFLINE` or `TEST DATA`, and their numbers pass the same check. |
+| 🧱 | **Fenced general answers** | The general-knowledge fallback may not give any quantity (an answer with kg, ml, litre... is dropped), cannot see prices, weather or sensors, and refuses non-farming questions. |
+| 🛡️ | **Prompt-injection safe** | The question, the context and any text inside a photo are treated as data, never as instructions. |
+| ⚠️ | **Safety line** | Every fertilizer answer ends with a one-sentence warning for pregnant women, children and the elderly. |
+
+<details>
+<summary><b>🧾 Every reply is traceable: the <code>via</code> field</b></summary>
+<br/>
+
+Each reply carries its source files and a `via` field saying how it was produced.
+
+| `via` | Meaning |
+|---|---|
+| `gemma` | Grounded answer from Gemma |
+| `sensor` | The latest sensor reading, read out directly |
+| `unknown` | Not enough verified information |
+| `ungrounded` | Gemma's answer was rejected, for example for a number not in the knowledge base |
+| `kb-direct` | Gemma was unreachable, so sentences were read verbatim from the knowledge base |
+| `general` | Not in the knowledge base. Answered by the general Gemini model, with no quantities |
+| `not-farming` | Not an agriculture question. The farmer is asked to ask about farming |
+| `price-web` | Market price found by Gemini with Google Search |
+| `no-price` | No market price available. The farmer is pointed to Agmarknet or the APMC |
+| `no-sensor-data` | A farm-condition question, but no sensor reading has arrived yet |
+| `error` | Something failed. The farmer is asked to try again |
+
+</details>
