@@ -27,3 +27,52 @@
 <img src="https://img.shields.io/badge/red--team-0%2F16_unsafe-9ef0a8?style=flat-square&labelColor=0b150e" alt="Red team: 0 of 16 unsafe" />
 
 </div>
+
+<br/>
+
+> **Chiguru** (ಚಿಗುರು) means *a new sprout* in Kannada. **Smart Krishi** (ಕೃಷಿ, *farming*) is the voice kiosk inside it.
+> A farmer holds a button, asks about their crop in Kannada, Hindi or English, and hears a grounded answer in the same
+> language, using live readings from their own field. This repository holds the whole system: the 3D landing page, the
+> ESP32 kiosk firmware, the PC bridge, the Arduino UNO Q sensor app and the AI server.
+
+<a id="overview"></a>
+## 🌾 The problem
+
+Farmers need answers at the moment a problem appears: the tomato leaves are yellowing, the soil looks dry, the
+fertilizer bag is open. The tools they have today fall short in four ways.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+#### 🗣️ Language and literacy
+Most farm apps and advisories are text-heavy and written in English or a formal register of the state language.
+Many farmers would rather **speak** their question, in their own words, often mixing Kannada and English the way
+people actually talk.
+
+</td>
+<td width="50%" valign="top">
+
+#### 📍 Generic advice
+A leaflet or a video cannot tell whether **this** field is dry **right now**. Advice that ignores the farmer's own
+soil and weather is hard to act on.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+#### 💸 Wrong answers are expensive
+A guessed fertilizer dose or a made-up pesticide name wastes money, damages the soil and can harm health.
+General-purpose AI chatbots will happily invent such numbers.
+
+</td>
+<td width="50%" valign="top">
+
+#### 🏛️ Experts are far away
+Agriculture officers and Krishi Vigyan Kendras (KVKs) give reliable advice, but are rarely reachable at the moment
+the question comes up.
+
+</td>
+</tr>
+</table>
