@@ -736,3 +736,80 @@ stateDiagram-v2
 
 Presses under 0.4 s are ignored, recording stops by itself at 15 s, and mic audio streams to the PC while the button is
 held, so nothing piles up in the ESP32's RAM.
+
+<a id="knowledge-base"></a>
+## 📚 Knowledge base
+
+**23 Markdown documents, 195 retrieval chunks** in `kb/`. Each `##` section is one chunk. To add a topic, drop a `.md`
+file with `##` sections into `kb/` and restart the server: embeddings are rebuilt and cached automatically.
+
+<details>
+<summary><b>Browse all 23 documents</b></summary>
+<br/>
+
+| File | Topic |
+|---|---|
+| `01_soil_health.md` | Healthy soil, organic matter, soil testing, pH |
+| `02_soil_moisture_and_irrigation.md` | When and how to water, drip irrigation, mulching |
+| `03_fertilizers_and_nutrients.md` | N, P, K and micronutrients, and why doses depend on a soil test |
+| `04_sustainable_alternatives.md` | Compost, vermicompost, green manure, biofertilizers, neem cake |
+| `05_tomato_cultivation.md` | Growing tomatoes |
+| `06_tomato_leaf_problems.md` | Yellow leaves, early blight, leaf curl, blossom end rot |
+| `07_soil_sensor_guide.md` | Reading the soil sensor |
+| `08_where_to_get_help.md` | Soil Health Card, KVK, Raitha Samparka Kendra |
+| `09_recommended_fertilizer_doses.md` | Official doses (TNAU, UAS-B), the only file allowed to state amounts |
+| `10_women_farmers.md` | Women farmers' decisions, schemes, land rights, training |
+| `11_government_schemes.md` | PM-KISAN, PMFBY, Soil Health Card, micro-irrigation support |
+| `12_pest_management.md` | IPM, traps, major pests, potato late blight (no pesticide doses) |
+| `13_crop_diseases.md` | Symptoms and non-chemical management of common crop diseases |
+| `14_soil_types.md` | Red, black, laterite, alluvial and other soils; texture and pH |
+| `15_crop_climate_and_sensor_advice.md` | Each crop's climate needs, and advice from the sensor readings |
+| `16_field_crops.md` | How to grow Karnataka's field crops |
+| `17_vegetables_fruits_plantation.md` | Vegetables, fruits and plantation crops |
+| `18_msp_and_market.md` | Minimum support prices and selling crops |
+| `19_irrigation_methods.md` | Irrigation methods and the water needs of crops |
+| `20_harvest_and_post_harvest.md` | Sowing, harvest and post-harvest practices |
+| `21_weather_based_advice.md` | Farming by the weather |
+| `22_more_pests_and_diseases.md` | More pests and diseases, and how to identify and manage them |
+| `23_more_government_schemes.md` | More government schemes for farmers |
+
+</details>
+
+> [!IMPORTANT]
+> The knowledge base is **starter content** written from general agronomy guidance. It must be checked against the
+> official package of practices (UAS Bangalore, KVK or the Department of Agriculture) before farmers rely on it.
+> Fertilizer doses appear only in `09_recommended_fertilizer_doses.md`, taken from the cited official sources, and a
+> test enforces this.
+
+<a id="testing"></a>
+## 🧪 Testing
+
+```powershell
+cd server; ..\.venv\Scripts\python -m unittest discover -s tests
+```
+
+**All 131 server tests pass** (last run 23 Dec 2026).
+
+| Suite | Tests | Covers |
+|---|:-:|---|
+| `test_krishi_app.py` | 27 | The API, sensor token and validation, invented-dose and invented-reading rejection, no-data replies |
+| `test_fertilizer.py` | 18 | Doses per stage, soil ratings, screen pages, the nutrient wording |
+| `test_bots.py` | 15 | Telegram and WhatsApp replies, voice notes, Meta signature checks, allow lists |
+| `test_general_ai.py` | 9 | The general fallback (no quantities, farming only) and the web price search |
+| `test_ui_i18n.py` | 9 | Kannada / Hindi screen text and the fertilizer explanations |
+| `test_prices.py` | 8 | AGMARKNET lookups and fallbacks, and the fertilizer safety footer |
+| `test_weather_feedback.py` | 8 | Weather, rain alerts and star ratings |
+| `test_alerts.py` | 7 | Flood call threshold, cooldown and the Kannada-then-English script |
+| `test_dashboard_line.py` | 7 | The kiosk's `D:` dashboard line: nulls, water level, server down |
+| `test_grounding.py` | 7 | The grounding check |
+| `test_vision.py` | 6 | Crop photo reports in three languages and the model fallback |
+| `test_language.py` | 5 | Reply language and style, romanised Kannada / Hindi |
+| `test_kiosk_text.py` | 5 | Kannada / Hindi detection, shaping and TFT paging |
+
+| Check | How |
+|---|---|
+| Firmware build | `pio run -e mithra_ili9341` |
+| Kiosk hardware (link, screen, speaker) | `python scripts\esp32_selftest.py --port COM9` |
+| Full pipeline without the board | `python krishi_client.py --ask "..." --esp32 none` |
+| Live sensor stream | `python scripts\soil_monitor.py` |
+| Poor recognition | Listen to `server/debug/last_kiosk_mic.wav` |
