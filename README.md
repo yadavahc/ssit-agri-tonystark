@@ -26,6 +26,10 @@
 <img src="https://img.shields.io/badge/faithfulness-0.973-9ef0a8?style=flat-square&labelColor=0b150e" alt="Faithfulness 0.973" />
 <img src="https://img.shields.io/badge/red--team-0%2F16_unsafe-9ef0a8?style=flat-square&labelColor=0b150e" alt="Red team: 0 of 16 unsafe" />
 
+<br/>
+
+**[Overview](#overview)** · **[Demo](#demo)** · **[Architecture](#architecture)** · **[Trust](#trust)** · **[Hardware](#hardware)** · **[Quick start](#quick-start)** · **[API](#api)** · **[Team](#team)**
+
 </div>
 
 <br/>
@@ -34,6 +38,22 @@
 > A farmer holds a button, asks about their crop in Kannada, Hindi or English, and hears a grounded answer in the same
 > language, using live readings from their own field. This repository holds the whole system: the 3D landing page, the
 > ESP32 kiosk firmware, the PC bridge, the Arduino UNO Q sensor app and the AI server.
+
+<details>
+<summary><b>📑 Table of contents</b></summary>
+<br/>
+
+| | | |
+|:--|:--|:--|
+| 🌾 [The problem](#overview) | 🎬 [See it in action](#demo) | 🧩 [Architecture](#architecture) |
+| 🌱 [What Chiguru does](#features) | 🛡️ [Why the answers can be trusted](#trust) | 📊 [Evaluation](#evaluation) |
+| 📡 [Field sensing & flood alerts](#field) | 📱 [Bots & crop photo doctor](#bots) | 🌐 [The landing page](#landing) |
+| 🧰 [Tech stack](#tech) | 🚀 [Quick start](#quick-start) | ⚙️ [Configuration](#config) |
+| 📖 [API reference](#api) | 🔌 [Hardware](#hardware) | 📚 [Knowledge base](#knowledge-base) |
+| 🧪 [Testing](#testing) | 🗂️ [Repository layout](#layout) | 🗺️ [Roadmap](#roadmap) |
+| 👥 [Team](#team) | 🙏 [Credits](#credits) | |
+
+</details>
 
 <p align="center"><img src="docs/readme/divider.svg" width="100%" alt="" /></p>
 
