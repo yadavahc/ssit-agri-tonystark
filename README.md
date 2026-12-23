@@ -175,3 +175,19 @@ If there is no verified answer, it says so and points the farmer to the local ag
   <br/>
   <sub><b>The kiosk screen</b>, redrawn from the firmware's own layout and colours: ready → listening → processing → speaking → dashboard</sub>
 </div>
+
+<a id="architecture"></a>
+## 🧩 Architecture
+
+<img src="docs/readme/pipeline.svg" width="100%" alt="How a question travels: farmer, ESP32 kiosk, PC bridge, FastAPI server; inside the server: listen, retrieve, reason, verify, translate, speak; sensors, chat bots, flood calls, prices and weather around it" />
+
+The ESP32 **listens, shows and speaks**. The PC **recognises and thinks**. They talk over the USB cable the board is
+flashed through, so there are no Wi-Fi credentials, IP addresses or firewall rules on the critical path. The sensor
+node, the chat bots and the alert calls all meet at the same FastAPI server, which runs one answer pipeline for every
+channel.
+
+<details>
+<summary><b>📐 Full system diagram</b></summary>
+<br/>
+<img src="docs/images/architecture.svg" width="100%" alt="Chiguru · Smart Krishi system architecture" />
+</details>

@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="704" viewBox="0 0 1280 704" role="img" aria-labelledby="title desc">
+<title id="title">How a question travels through Chiguru</title>
+<desc id="desc">The farmer speaks to the ESP32 kiosk, the PC bridge sends the audio to the FastAPI server, which listens, retrieves, reasons with Gemma 4, verifies every sentence, translates and speaks the answer back. Sensors, chat bots, flood alert calls, market prices and weather connect to the server.</desc>
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.045"/></pattern>
+  <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#9ef0a8" fill-opacity="0.7"/></marker>
+  <marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#ecc56c" fill-opacity="0.8"/></marker>
+  <filter id="soft" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>
+  .wire { fill: none; stroke-width: 1.6; }
+  .wire.q { stroke: #9ef0a8; stroke-opacity: 0.35; }
+  .wire.a { stroke: #ecc56c; stroke-opacity: 0.4; stroke-dasharray: 5 5; animation: dash 1.2s linear infinite; }
+  .wire.c { stroke: #b06e3e; stroke-opacity: 0.55; stroke-dasharray: 5 5; animation: dash 1.2s linear infinite reverse; }
+  .hl { opacity: 0; animation: hl 9s ease-in-out infinite both; }
+  .live { animation: blink 1.6s ease-in-out infinite; }
+  @keyframes dash { to { stroke-dashoffset: -20 } }
+  @keyframes hl { 0% { opacity: 0 } 3% { opacity: 1 } 15% { opacity: 1 } 19% { opacity: 0 } 100% { opacity: 0 } }
+  @keyframes blink { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+<rect width="1280" height="704" rx="24" fill="#0d1810"/>
+<rect width="1280" height="704" rx="24" fill="url(#grid)"/>
+<rect x="0.5" y="0.5" width="1279" height="703" rx="23.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="48" y="56" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" letter-spacing="3" fill="#ecc56c">ONE QUESTION, END TO END</text>
+<text x="48" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="27" fill="#f5f0e4">From a farmer’s voice to a grounded, spoken answer</text>
+<circle class="live" cx="1112" cy="52" r="4.5" fill="#9ef0a8"/>
+<text x="1124" y="57" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" letter-spacing="1.5" fill="#9ef0a8">LIVE FLOW</text>
+  <g>
+    <rect x="48" y="124" width="196" height="108" rx="16" fill="#142519" stroke="#c2cf9f" stroke-opacity="0.22"/>
+    <circle cx="78" cy="156" r="17" fill="#ecc56c" fill-opacity="0.12" stroke="#ecc56c" stroke-opacity="0.6"/>
+    <circle cx="78" cy="152" r="4" stroke="#ecc56c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M71,164 C71,157 85,157 85,164" stroke="#ecc56c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M70,148 L86,148" stroke="#ecc56c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="106" y="162" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="700" fill="#f5f0e4">Farmer</text>
+    <text x="68" y="194" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">asks out loud in</text>
+    <text x="68" y="214" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a"><tspan font-family="'Noto Sans Kannada', 'Nirmala UI', 'Kannada Sangam MN', Tunga, sans-serif">ಕನ್ನಡ</tspan> · <tspan font-family="'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', Mangal, sans-serif">हिंदी</tspan> · English</text>
+  </g>
+  <g>
+    <rect x="304" y="124" width="268" height="108" rx="16" fill="#142519" stroke="#c2cf9f" stroke-opacity="0.22"/>
+    <circle cx="334" cy="156" r="17" fill="#9ef0a8" fill-opacity="0.12" stroke="#9ef0a8" stroke-opacity="0.6"/>
+    <rect x="330.5" y="147" width="7" height="12" rx="3.5" stroke="#9ef0a8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M327,156 C327,164 341,164 341,156" stroke="#9ef0a8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M334,162 L334,165" stroke="#9ef0a8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="362" y="162" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="700" fill="#f5f0e4">ESP32 kiosk</text>
+    <text x="324" y="194" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">push-to-talk · INMP441 mic</text>
+    <text x="324" y="214" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">ILI9341 touch TFT · MAX98357A</text>
+  </g>
+  <g>
+    <rect x="632" y="124" width="268" height="108" rx="16" fill="#142519" stroke="#c2cf9f" stroke-opacity="0.22"/>
+    <circle cx="662" cy="156" r="17" fill="#9ef0a8" fill-opacity="0.12" stroke="#9ef0a8" stroke-opacity="0.6"/>
+    <path d="M653,153 L671,153 M667,149 L671,153 L667,157" stroke="#9ef0a8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M671,160 L653,160 M657,156 L653,160 L657,164" stroke="#9ef0a8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="690" y="162" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="700" fill="#f5f0e4">PC bridge</text>
+    <text x="652" y="194" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">krishi_client.py</text>
+    <text x="652" y="214" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">USB serial · 921 600 baud</text>
+  </g>
+  <g>
+    <rect x="960" y="124" width="272" height="108" rx="16" fill="#142519" stroke="#c2cf9f" stroke-opacity="0.22"/>
+    <circle cx="990" cy="156" r="17" fill="#ecc56c" fill-opacity="0.12" stroke="#ecc56c" stroke-opacity="0.6"/>
+    <rect x="982" y="147" width="16" height="7" rx="2" stroke="#ecc56c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="982" y="157" width="16" height="7" rx="2" stroke="#ecc56c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="986" cy="150.5" r="0.8" fill="#ecc56c"/><circle cx="986" cy="160.5" r="0.8" fill="#ecc56c"/>
+    <text x="1018" y="162" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="700" fill="#f5f0e4">Smart Krishi server</text>
+    <text x="980" y="194" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">FastAPI · port 8001</text>
+    <text x="980" y="214" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">/api/krishi/* · 131 tests</text>
+  </g>
+<path d="M250,166 L296,166" class="wire q" marker-end="url(#am)"/><path d="M298,192 L252,192" class="wire a" marker-end="url(#aw)"/><circle r="4" fill="#9ef0a8" filter="url(#soft)"><animateMotion dur="1.8s" begin="0s" repeatCount="indefinite" path="M250,166 L294,166"/></circle><circle r="4" fill="#ecc56c" filter="url(#soft)"><animateMotion dur="1.8s" begin="1s" repeatCount="indefinite" path="M298,192 L254,192"/></circle><circle r="4" fill="#9ef0a8" filter="url(#soft)"><animateMotion dur="1.8s" begin="0.9s" repeatCount="indefinite" path="M250,166 L294,166"/></circle><circle r="4" fill="#ecc56c" filter="url(#soft)"><animateMotion dur="1.8s" begin="1.9s" repeatCount="indefinite" path="M298,192 L254,192"/></circle><path d="M578,166 L624,166" class="wire q" marker-end="url(#am)"/><path d="M626,192 L580,192" class="wire a" marker-end="url(#aw)"/><circle r="4" fill="#9ef0a8" filter="url(#soft)"><animateMotion dur="1.8s" begin="0.3s" repeatCount="indefinite" path="M578,166 L622,166"/></circle><circle r="4" fill="#ecc56c" filter="url(#soft)"><animateMotion dur="1.8s" begin="1.3s" repeatCount="indefinite" path="M626,192 L582,192"/></circle><circle r="4" fill="#9ef0a8" filter="url(#soft)"><animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite" path="M578,166 L622,166"/></circle><circle r="4" fill="#ecc56c" filter="url(#soft)"><animateMotion dur="1.8s" begin="2.2s" repeatCount="indefinite" path="M626,192 L582,192"/></circle><path d="M906,166 L952,166" class="wire q" marker-end="url(#am)"/><path d="M954,192 L908,192" class="wire a" marker-end="url(#aw)"/><circle r="4" fill="#9ef0a8" filter="url(#soft)"><animateMotion dur="1.8s" begin="0.6s" repeatCount="indefinite" path="M906,166 L950,166"/></circle><circle r="4" fill="#ecc56c" filter="url(#soft)"><animateMotion dur="1.8s" begin="1.6s" repeatCount="indefinite" path="M954,192 L910,192"/></circle><circle r="4" fill="#9ef0a8" filter="url(#soft)"><animateMotion dur="1.8s" begin="1.5s" repeatCount="indefinite" path="M906,166 L950,166"/></circle><circle r="4" fill="#ecc56c" filter="url(#soft)"><animateMotion dur="1.8s" begin="2.5s" repeatCount="indefinite" path="M954,192 L910,192"/></circle><path d="M1096,236 L1096,272" class="wire q"/><circle r="4" fill="#ecc56c" filter="url(#soft)"><animateMotion dur="1.2s" repeatCount="indefinite" path="M1096,236 L1096,272"/></circle>
+<rect x="48" y="276" width="1184" height="214" rx="20" fill="#7d9b55" fill-opacity="0.05" stroke="#7d9b55" stroke-opacity="0.45" stroke-dasharray="4 6"/>
+<text x="72" y="302" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="2" fill="#c2cf9f">INSIDE THE SERVER · server/app.py</text>
+    <g>
+      <rect x="74" y="318" width="172" height="114" rx="14" fill="#15281b" stroke="#ffffff" stroke-opacity="0.08"/>
+      <rect class="hl" style="animation-delay:0s" x="74" y="318" width="172" height="114" rx="14" fill="#9ef0a8" fill-opacity="0.07" stroke="#9ef0a8" stroke-width="1.8"/>
+      <circle cx="98" cy="344" r="12" fill="#ecc56c" fill-opacity="0.16" stroke="#ecc56c" stroke-opacity="0.7"/>
+      <text x="98" y="348.5" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#f6dc98">1</text>
+      <text x="118" y="349" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#f5f0e4">Listen</text>
+      <text x="90" y="380" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#c2cf9f">Sarvam saaras:v4</text>
+      <text x="90" y="399" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a9b89a">speech → text</text>
+      <text x="90" y="418" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a9b89a">auto-detects the language</text>
+    </g><path d="M250,375 l12,0" class="wire q" marker-end="url(#am)"/>
+    <g>
+      <rect x="266" y="318" width="172" height="114" rx="14" fill="#15281b" stroke="#ffffff" stroke-opacity="0.08"/>
+      <rect class="hl" style="animation-delay:1.5s" x="266" y="318" width="172" height="114" rx="14" fill="#9ef0a8" fill-opacity="0.07" stroke="#9ef0a8" stroke-width="1.8"/>
+      <circle cx="290" cy="344" r="12" fill="#ecc56c" fill-opacity="0.16" stroke="#ecc56c" stroke-opacity="0.7"/>
+      <text x="290" y="348.5" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#f6dc98">2</text>
+      <text x="310" y="349" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#f5f0e4">Retrieve</text>
+      <text x="282" y="380" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#c2cf9f">Gemini embeddings</text>
+      <text x="282" y="399" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a9b89a">+ TF-IDF hybrid search</text>
+      <text x="282" y="418" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a9b89a">195 knowledge chunks</text>
+    </g><path d="M442,375 l12,0" class="wire q" marker-end="url(#am)"/>
+    <g>
+      <rect x="458" y="318" width="172" height="114" rx="14" fill="#15281b" stroke="#ffffff" stroke-opacity="0.08"/>
+      <rect class="hl" style="animation-delay:3s" x="458" y="318" width="172" height="114" rx="14" fill="#9ef0a8" fill-opacity="0.07" stroke="#9ef0a8" stroke-width="1.8"/>
+      <circle cx="482" cy="344" r="12" fill="#ecc56c" fill-opacity="0.16" stroke="#ecc56c" stroke-opacity="0.7"/>
+      <text x="482" y="348.5" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#f6dc98">3</text>
+      <text x="502" y="349" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#f5f0e4">Reason</text>
+      <text x="474" y="380" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#c2cf9f">Gemma 4 · 26B A4B</text>
+      <text x="474" y="399" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a9b89a">context-only prompt</text>
+      <text x="474" y="418" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a9b89a">+ live sensor section</text>
+    </g><path d="M634,375 l12,0" class="wire q" marker-end="url(#am)"/>
+    <g>
+      <rect x="650" y="318" width="172" height="114" rx="14" fill="#15281b" stroke="#ffffff" stroke-opacity="0.08"/>
+      <rect class="hl" style="animation-delay:4.5s" x="650" y="318" width="172" height="114" rx="14" fill="#9ef0a8" fill-opacity="0.07" stroke="#9ef0a8" stroke-width="1.8"/>
+      <circle cx="674" cy="344" r="12" fill="#ecc56c" fill-opacity="0.16" stroke="#ecc56c" stroke-opacity="0.7"/>
+      <text x="674" y="348.5" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#f6dc98">4</text>
+      <text x="694" y="349" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#f5f0e4">Verify</text>
+      <text x="666" y="380" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#c2cf9f">grounding check:</text>
+      <text x="666" y="399" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a9b89a">every sentence and</text>
+      <text x="666" y="418" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a9b89a">every number traced</text>
+    </g><path d="M826,375 l12,0" class="wire q" marker-end="url(#am)"/>
+    <g>
+      <rect x="842" y="318" width="172" height="114" rx="14" fill="#15281b" stroke="#ffffff" stroke-opacity="0.08"/>
+      <rect class="hl" style="animation-delay:6s" x="842" y="318" width="172" height="114" rx="14" fill="#9ef0a8" fill-opacity="0.07" stroke="#9ef0a8" stroke-width="1.8"/>
+      <circle cx="866" cy="344" r="12" fill="#ecc56c" fill-opacity="0.16" stroke="#ecc56c" stroke-opacity="0.7"/>
+      <text x="866" y="348.5" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#f6dc98">5</text>
+      <text x="886" y="349" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#f5f0e4">Translate</text>
+      <text x="858" y="380" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#c2cf9f">Sarvam translate</text>
+      <text x="858" y="399" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a9b89a">English → <tspan font-family="'Noto Sans Kannada', 'Nirmala UI', 'Kannada Sangam MN', Tunga, sans-serif">ಕನ್ನಡ</tspan></text>
+      <text x="858" y="418" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a9b89a">English → <tspan font-family="'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', Mangal, sans-serif">हिंदी</tspan></text>
+    </g><path d="M1018,375 l12,0" class="wire q" marker-end="url(#am)"/>
+    <g>
+      <rect x="1034" y="318" width="172" height="114" rx="14" fill="#15281b" stroke="#ffffff" stroke-opacity="0.08"/>
+      <rect class="hl" style="animation-delay:7.5s" x="1034" y="318" width="172" height="114" rx="14" fill="#9ef0a8" fill-opacity="0.07" stroke="#9ef0a8" stroke-width="1.8"/>
+      <circle cx="1058" cy="344" r="12" fill="#ecc56c" fill-opacity="0.16" stroke="#ecc56c" stroke-opacity="0.7"/>
+      <text x="1058" y="348.5" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#f6dc98">6</text>
+      <text x="1078" y="349" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#f5f0e4">Speak</text>
+      <text x="1050" y="380" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#c2cf9f">edge-tts neural voice</text>
+      <text x="1050" y="399" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a9b89a">16 kHz 16-bit PCM</text>
+      <text x="1050" y="418" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a9b89a">credit-paced to ESP32</text>
+    </g>
+    <path d="M160,450 L1120,450" stroke="#c2cf9f" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <circle cy="450" r="5" fill="#9ef0a8" filter="url(#soft)"><animate attributeName="cx" dur="9s" repeatCount="indefinite" values="160;160;352;352;544;544;736;736;928;928;1120;1120;160" keyTimes="0;0.13;0.1667;0.2967;0.3333;0.4633;0.5;0.63;0.6667000000000001;0.7967;0.8332999999999999;0.9633;1"/></circle>
+    <text x="736" y="474" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#b06e3e">✗ fails → “I don’t have enough verified information”</text>
+  <g>
+    <rect x="48" y="536" width="272" height="98" rx="16" fill="#142519" stroke="#c2cf9f" stroke-opacity="0.22"/>
+    <circle cx="78" cy="568" r="17" fill="#9ef0a8" fill-opacity="0.12" stroke="#9ef0a8" stroke-opacity="0.6"/>
+    <path d="M76,559 L76,571 M80,559 L80,571" stroke="#9ef0a8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M70,576 C74,572 82,572 86,576" stroke="#9ef0a8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="106" y="574" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="700" fill="#f5f0e4">UNO Q sensor node</text>
+    <text x="68" y="606" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">DHT11 · soil probe · water level</text>
+    <text x="68" y="626" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">POST /sensors every 5 s</text>
+  </g><path d="M184,532 L184,494" class="wire q"/><circle r="3.6" fill="#9ef0a8" filter="url(#soft)"><animateMotion dur="1.4s" begin="0s" repeatCount="indefinite" path="M184,532 L184,494"/></circle>
+  <g>
+    <rect x="352" y="536" width="272" height="98" rx="16" fill="#142519" stroke="#c2cf9f" stroke-opacity="0.22"/>
+    <circle cx="382" cy="568" r="17" fill="#9ef0a8" fill-opacity="0.12" stroke="#9ef0a8" stroke-opacity="0.6"/>
+    <path d="M373,561 L391,561 L391,572 L381,572 L376,576 L376,572 L373,572 Z" stroke="#9ef0a8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="410" y="574" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="700" fill="#f5f0e4">Telegram &amp; WhatsApp</text>
+    <text x="372" y="606" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">text, voice notes, crop photos</text>
+    <text x="372" y="626" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">photo → 3-language diagnosis</text>
+  </g><path d="M488,532 L488,494" class="wire q"/><circle r="3.6" fill="#9ef0a8" filter="url(#soft)"><animateMotion dur="1.4s" begin="0.3s" repeatCount="indefinite" path="M488,532 L488,494"/></circle><circle r="3.6" fill="#ecc56c" filter="url(#soft)"><animateMotion dur="1.4s" begin="1s" repeatCount="indefinite" path="M488,494 L488,532"/></circle>
+  <g>
+    <rect x="656" y="536" width="272" height="98" rx="16" fill="#142519" stroke="#c2cf9f" stroke-opacity="0.22"/>
+    <circle cx="686" cy="568" r="17" fill="#b06e3e" fill-opacity="0.12" stroke="#b06e3e" stroke-opacity="0.6"/>
+    <path d="M679,560 C677,566 684,576 693,576 L694,571 L689,569 L687,571 C684,570 682,568 681,565 L683,563 L681,558 Z" stroke="#b06e3e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="714" y="574" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="700" fill="#f5f0e4">Flood alert call</text>
+    <text x="676" y="606" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">water above 70 % → Vobiz call</text>
+    <text x="676" y="626" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">Kannada + English voice</text>
+  </g><path d="M792,532 L792,494" class="wire c"/><circle r="3.6" fill="#b06e3e" filter="url(#soft)"><animateMotion dur="1.4s" begin="1.4s" repeatCount="indefinite" path="M792,494 L792,532"/></circle>
+  <g>
+    <rect x="960" y="536" width="272" height="98" rx="16" fill="#142519" stroke="#c2cf9f" stroke-opacity="0.22"/>
+    <circle cx="990" cy="568" r="17" fill="#9ef0a8" fill-opacity="0.12" stroke="#9ef0a8" stroke-opacity="0.6"/>
+    <path d="M981,576 L999,576" stroke="#9ef0a8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M983,572 L988,566 L992,569 L998,561" stroke="#9ef0a8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1018" y="574" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="700" fill="#f5f0e4">Market &amp; weather</text>
+    <text x="980" y="606" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">AGMARKNET mandi prices</text>
+    <text x="980" y="626" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#a9b89a">OpenWeatherMap rain alerts</text>
+  </g><path d="M1096,532 L1096,494" class="wire q"/><circle r="3.6" fill="#9ef0a8" filter="url(#soft)"><animateMotion dur="1.4s" begin="1s" repeatCount="indefinite" path="M1096,532 L1096,494"/></circle>
+<g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#a9b89a">
+  <circle cx="54" cy="674" r="4.5" fill="#9ef0a8"/><text x="66" y="678">question &amp; live data in</text>
+  <circle cx="240" cy="674" r="4.5" fill="#ecc56c"/><text x="252" y="678">answer out</text>
+  <circle cx="362" cy="674" r="4.5" fill="#b06e3e"/><text x="374" y="678">alerts</text>
+  <text x="1232" y="678" text-anchor="end" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" fill="#6f7f68">the ESP32 only listens, shows and speaks · the PC does the thinking</text>
+</g>
+</svg>
